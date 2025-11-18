@@ -25,7 +25,7 @@ struct RewardsView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header
+                // Header (fixed at top)
                 HStack {
                     Button(action: {
                         dismiss()
@@ -34,6 +34,8 @@ struct RewardsView: View {
                             .font(.title2)
                             .foregroundColor(AppTheme.textPrimary)
                             .padding(12)
+                            .background(AppTheme.background.opacity(0.9))
+                            .clipShape(Circle())
                     }
                     
                     Spacer()
@@ -43,9 +45,14 @@ struct RewardsView: View {
                             .font(.title2)
                             .fontWeight(.bold)
                             .foregroundColor(AppTheme.textPrimary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                         Text("\(gameState.statistics.totalFeathersCollected) of \(FeatherCollection.allFeathers.count)")
                             .font(.caption)
                             .foregroundColor(AppTheme.textSecondary)
+                            .fixedSize(horizontal: false, vertical: true)
+                            .lineLimit(1)
                     }
                     
                     Spacer()
@@ -55,11 +62,11 @@ struct RewardsView: View {
                         .frame(width: 44)
                 }
                 .padding(.horizontal, 20)
-                .padding(.top, 16)
-                .padding(.bottom, 20)
+                .padding(.top, 50)
+                .padding(.bottom, 10)
                 
-                // Feather grid
-                ScrollView {
+                // Feather grid (scrollable)
+                ScrollView(showsIndicators: false) {
                     LazyVGrid(columns: columns, spacing: 20) {
                         ForEach(FeatherCollection.allFeathers) { feather in
                             FeatherCard(
@@ -77,6 +84,7 @@ struct RewardsView: View {
                         }
                     }
                     .padding(.horizontal, 20)
+                    .padding(.top, 10)
                     .padding(.bottom, 40)
                 }
             }
@@ -141,7 +149,9 @@ struct FeatherCard: View {
                 .fontWeight(.medium)
                 .foregroundColor(isUnlocked ? AppTheme.textPrimary : AppTheme.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
                 .lineLimit(2)
+                .minimumScaleFactor(0.85)
                 .frame(height: 32)
         }
         .frame(maxWidth: .infinity)
@@ -191,12 +201,17 @@ struct FeatherDetailView: View {
                 .font(.title2)
                 .fontWeight(.bold)
                 .foregroundColor(AppTheme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
+                .lineLimit(2)
+                .multilineTextAlignment(.center)
             
             // Description
             Text(feather.description)
                 .font(.body)
                 .foregroundColor(AppTheme.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .lineLimit(nil)
                 .padding(.horizontal, 20)
             
             // Requirement
@@ -206,6 +221,7 @@ struct FeatherDetailView: View {
                 Text("Unlocked!")
                     .font(.subheadline)
                     .foregroundColor(AppTheme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
             }
             .padding(.horizontal, 20)
             .padding(.vertical, 8)

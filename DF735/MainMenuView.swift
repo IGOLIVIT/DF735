@@ -85,6 +85,7 @@ struct MainMenuView: View {
             }
         }
         .navigationViewStyle(.stack)
+        .navigationBarHidden(true)
         .onAppear {
             withAnimation(.easeInOut(duration: 1.5).repeatForever(autoreverses: true)) {
                 scaleEffect = 1.1
@@ -109,11 +110,16 @@ struct MenuButton: View {
                     .font(.title3)
                     .fontWeight(.semibold)
                     .foregroundColor(AppTheme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(2)
+                    .minimumScaleFactor(0.9)
                 
                 if let subtitle = subtitle {
                     Text(subtitle)
                         .font(.caption)
                         .foregroundColor(AppTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1)
                 }
             }
             

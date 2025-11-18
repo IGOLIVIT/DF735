@@ -20,7 +20,7 @@ struct MiniGameView: View {
                 .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header
+                // Header (fixed at top)
                 HStack {
                     Button(action: {
                         dismiss()
@@ -51,30 +51,33 @@ struct MiniGameView: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
+                .padding(.bottom, 10)
                 
-                Spacer()
-                
-                // Game area
-                if gameEngine.gameState == .playing {
-                    GamePlayArea(gameEngine: gameEngine)
-                } else if gameEngine.gameState == .gameOver {
-                    GameOverView(
-                        score: gameEngine.score,
-                        onRestart: {
-                            gameEngine.startGame()
-                        },
-                        onExit: {
-                            gameState.completeRound(score: gameEngine.score)
-                            dismiss()
+                // Scrollable game area
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        // Game area
+                        if gameEngine.gameState == .playing {
+                            GamePlayArea(gameEngine: gameEngine)
+                        } else if gameEngine.gameState == .gameOver {
+                            GameOverView(
+                                score: gameEngine.score,
+                                onRestart: {
+                                    gameEngine.startGame()
+                                },
+                                onExit: {
+                                    gameState.completeRound(score: gameEngine.score)
+                                    dismiss()
+                                }
+                            )
+                        } else {
+                            StartGameView(onStart: {
+                                gameEngine.startGame()
+                            })
                         }
-                    )
-                } else {
-                    StartGameView(onStart: {
-                        gameEngine.startGame()
-                    })
+                    }
+                    .frame(minHeight: UIScreen.main.bounds.height - 100)
                 }
-                
-                Spacer()
             }
         }
         .navigationBarBackButtonHidden(true)
@@ -118,16 +121,22 @@ struct StartGameView: View {
                 .font(.title)
                 .fontWeight(.bold)
                 .foregroundColor(AppTheme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
             
             Text("Tap to move your character\nAvoid the obstacles!")
                 .font(.body)
                 .foregroundColor(AppTheme.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .lineLimit(nil)
             
             Button(action: onStart) {
                 Text("Start Adventure")
                     .font(.headline)
                     .foregroundColor(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .frame(width: 200, height: 56)
                     .background(AppTheme.accent)
                     .cornerRadius(16)
@@ -152,11 +161,13 @@ struct GameOverView: View {
                 .font(.title)
                 .fontWeight(.bold)
                 .foregroundColor(AppTheme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
             
             VStack(spacing: 8) {
                 Text("Score")
                     .font(.subheadline)
                     .foregroundColor(AppTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("\(score)")
                     .font(.system(size: 48, weight: .bold))
                     .foregroundColor(AppTheme.accent)
@@ -170,6 +181,9 @@ struct GameOverView: View {
                     Text("Try Again")
                         .font(.headline)
                         .foregroundColor(.white)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .frame(width: 200, height: 56)
                         .background(AppTheme.accent)
                         .cornerRadius(16)
@@ -180,6 +194,9 @@ struct GameOverView: View {
                     Text("Exit")
                         .font(.headline)
                         .foregroundColor(AppTheme.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .frame(width: 200, height: 56)
                         .background(AppTheme.buttonPrimary)
                         .cornerRadius(16)

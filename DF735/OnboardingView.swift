@@ -15,7 +15,7 @@ struct OnboardingView: View {
     let onComplete: () -> Void
     
     let pages: [(text: String, emoji: String)] = [
-        ("Every journey begins with a single step", "🐣"),
+        ("Every journey begins with a single step", "🌟"),
         ("Explore whimsical worlds with courage", "🌻"),
         ("Small steps lead to fun adventures", "✨")
     ]
@@ -47,6 +47,8 @@ struct OnboardingView: View {
                     .fontWeight(.medium)
                     .foregroundColor(AppTheme.textPrimary)
                     .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(nil)
                     .padding(.horizontal, 40)
                     .frame(minHeight: 80)
                     .id("text\(currentPage)")
@@ -79,6 +81,9 @@ struct OnboardingView: View {
                     Text(currentPage == pages.count - 1 ? "Let's Begin" : "Continue")
                         .font(.headline)
                         .foregroundColor(.white)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .frame(maxWidth: .infinity)
                         .frame(height: 56)
                         .background(AppTheme.accent)
@@ -101,6 +106,9 @@ struct OnboardingView: View {
     OnboardingView(onComplete: {})
         .environmentObject(GameStateManager())
 }
+
+
+
 
 
 

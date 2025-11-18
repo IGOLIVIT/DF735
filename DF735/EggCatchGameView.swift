@@ -24,7 +24,7 @@ struct EggCatchGameView: View {
             .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header
+                // Header (fixed at top)
                 HStack {
                     Button(action: {
                         dismiss()
@@ -73,30 +73,33 @@ struct EggCatchGameView: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
+                .padding(.bottom, 10)
                 
-                Spacer()
-                
-                // Game area
-                if gameEngine.gameState == .playing {
-                    EggCatchPlayArea(gameEngine: gameEngine)
-                } else if gameEngine.gameState == .gameOver {
-                    EggCatchGameOverView(
-                        score: gameEngine.score,
-                        onRestart: {
-                            gameEngine.startGame()
-                        },
-                        onExit: {
-                            gameState.completeRound(score: gameEngine.score)
-                            dismiss()
+                // Scrollable game area
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        // Game area
+                        if gameEngine.gameState == .playing {
+                            EggCatchPlayArea(gameEngine: gameEngine)
+                        } else if gameEngine.gameState == .gameOver {
+                            EggCatchGameOverView(
+                                score: gameEngine.score,
+                                onRestart: {
+                                    gameEngine.startGame()
+                                },
+                                onExit: {
+                                    gameState.completeRound(score: gameEngine.score)
+                                    dismiss()
+                                }
+                            )
+                        } else {
+                            EggCatchStartView(onStart: {
+                                gameEngine.startGame()
+                            })
                         }
-                    )
-                } else {
-                    EggCatchStartView(onStart: {
-                        gameEngine.startGame()
-                    })
+                    }
+                    .frame(minHeight: UIScreen.main.bounds.height - 100)
                 }
-                
-                Spacer()
             }
         }
         .navigationBarBackButtonHidden(true)
@@ -118,11 +121,14 @@ struct EggCatchStartView: View {
                 .font(.title)
                 .fontWeight(.bold)
                 .foregroundColor(AppTheme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
             
             Text("Catch the gems in your basket!\nAvoid the rocks!")
                 .font(.body)
                 .foregroundColor(AppTheme.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .lineLimit(nil)
             
             VStack(alignment: .leading, spacing: 8) {
                 HStack {
@@ -130,12 +136,14 @@ struct EggCatchStartView: View {
                     Text("+10 points")
                         .font(.caption)
                         .foregroundColor(AppTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
                 HStack {
                     Text("🪨")
                     Text("-1 life")
                         .font(.caption)
                         .foregroundColor(AppTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             .padding()
@@ -146,6 +154,9 @@ struct EggCatchStartView: View {
                 Text("Start Catching")
                     .font(.headline)
                     .foregroundColor(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .frame(width: 200, height: 56)
                     .background(AppTheme.accent)
                     .cornerRadius(16)
@@ -170,11 +181,13 @@ struct EggCatchGameOverView: View {
                 .font(.title)
                 .fontWeight(.bold)
                 .foregroundColor(AppTheme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
             
             VStack(spacing: 8) {
                 Text("Gems Caught")
                     .font(.subheadline)
                     .foregroundColor(AppTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
                 Text("\(score / 10)")
                     .font(.system(size: 48, weight: .bold))
                     .foregroundColor(AppTheme.accent)
@@ -188,6 +201,9 @@ struct EggCatchGameOverView: View {
                     Text("Try Again")
                         .font(.headline)
                         .foregroundColor(.white)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .frame(width: 200, height: 56)
                         .background(AppTheme.accent)
                         .cornerRadius(16)
@@ -198,6 +214,9 @@ struct EggCatchGameOverView: View {
                     Text("Exit")
                         .font(.headline)
                         .foregroundColor(AppTheme.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .frame(width: 200, height: 56)
                         .background(AppTheme.buttonPrimary)
                         .cornerRadius(16)

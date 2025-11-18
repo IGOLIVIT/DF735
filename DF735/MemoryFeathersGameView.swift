@@ -25,7 +25,7 @@ struct MemoryFeathersGameView: View {
             .ignoresSafeArea()
             
             VStack(spacing: 0) {
-                // Header
+                // Header (fixed at top)
                 HStack {
                     Button(action: {
                         dismiss()
@@ -72,37 +72,40 @@ struct MemoryFeathersGameView: View {
                 }
                 .padding(.horizontal, 20)
                 .padding(.top, 16)
+                .padding(.bottom, 10)
                 
-                Spacer()
-                
-                // Game area
-                if gameEngine.gameState == .playing {
-                    MemoryGameGrid(gameEngine: gameEngine)
-                } else if gameEngine.gameState == .gameOver {
-                    MemoryGameOverView(
-                        matches: gameEngine.matches,
-                        moves: gameEngine.moves,
-                        onRestart: {
-                            gameEngine.difficulty = selectedDifficulty
-                            gameEngine.startGame()
-                        },
-                        onExit: {
-                            let score = max(0, gameEngine.matches * 10 - gameEngine.moves)
-                            gameState.completeRound(score: score)
-                            dismiss()
+                // Scrollable game area
+                ScrollView(showsIndicators: false) {
+                    VStack(spacing: 0) {
+                        // Game area
+                        if gameEngine.gameState == .playing {
+                            MemoryGameGrid(gameEngine: gameEngine)
+                        } else if gameEngine.gameState == .gameOver {
+                            MemoryGameOverView(
+                                matches: gameEngine.matches,
+                                moves: gameEngine.moves,
+                                onRestart: {
+                                    gameEngine.difficulty = selectedDifficulty
+                                    gameEngine.startGame()
+                                },
+                                onExit: {
+                                    let score = max(0, gameEngine.matches * 10 - gameEngine.moves)
+                                    gameState.completeRound(score: score)
+                                    dismiss()
+                                }
+                            )
+                        } else {
+                            MemoryGameStartView(
+                                selectedDifficulty: $selectedDifficulty,
+                                onStart: {
+                                    gameEngine.difficulty = selectedDifficulty
+                                    gameEngine.startGame()
+                                }
+                            )
                         }
-                    )
-                } else {
-                    MemoryGameStartView(
-                        selectedDifficulty: $selectedDifficulty,
-                        onStart: {
-                            gameEngine.difficulty = selectedDifficulty
-                            gameEngine.startGame()
-                        }
-                    )
+                    }
+                    .frame(minHeight: UIScreen.main.bounds.height - 100)
                 }
-                
-                Spacer()
             }
         }
         .navigationBarBackButtonHidden(true)
@@ -125,17 +128,21 @@ struct MemoryGameStartView: View {
                 .font(.title)
                 .fontWeight(.bold)
                 .foregroundColor(AppTheme.textPrimary)
+                .fixedSize(horizontal: false, vertical: true)
             
             Text("Find matching pairs of crystals!\nRemember their positions")
                 .font(.body)
                 .foregroundColor(AppTheme.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+                .lineLimit(nil)
             
             // Difficulty Selection
             VStack(spacing: 12) {
                 Text("Select Difficulty:")
                     .font(.headline)
                     .foregroundColor(AppTheme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
                 
                 HStack(spacing: 12) {
                     DifficultyButton(
@@ -174,12 +181,15 @@ struct MemoryGameStartView: View {
                 Text("How to play:")
                     .font(.headline)
                     .foregroundColor(AppTheme.textPrimary)
+                    .fixedSize(horizontal: false, vertical: true)
                 
                 HStack(alignment: .top, spacing: 12) {
                     Text("1️⃣")
                     Text("Tap a card to reveal a crystal")
                         .font(.caption)
                         .foregroundColor(AppTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(nil)
                 }
                 
                 HStack(alignment: .top, spacing: 12) {
@@ -187,6 +197,8 @@ struct MemoryGameStartView: View {
                     Text("Tap another card to find its match")
                         .font(.caption)
                         .foregroundColor(AppTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(nil)
                 }
                 
                 HStack(alignment: .top, spacing: 12) {
@@ -194,6 +206,8 @@ struct MemoryGameStartView: View {
                     Text("Match all pairs in fewest moves!")
                         .font(.caption)
                         .foregroundColor(AppTheme.textSecondary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(nil)
                 }
             }
             .padding()
@@ -206,6 +220,9 @@ struct MemoryGameStartView: View {
                 Text("Start Playing")
                     .font(.headline)
                     .foregroundColor(.white)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                     .frame(width: 200, height: 56)
                     .background(AppTheme.accent)
                     .cornerRadius(16)
@@ -231,12 +248,19 @@ struct DifficultyButton: View {
                 Text(title)
                     .font(.caption)
                     .fontWeight(.bold)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.8)
                 Text(subtitle)
                     .font(.system(size: 9))
                     .foregroundColor(AppTheme.textSecondary)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
             }
             .frame(maxWidth: .infinity)
             .padding(.vertical, 12)
+            .padding(.horizontal, 4)
             .background(isSelected ? AppTheme.accent : AppTheme.background.opacity(0.9))
             .foregroundColor(isSelected ? .white : AppTheme.textPrimary)
             .cornerRadius(12)
@@ -306,6 +330,9 @@ struct MemoryGameOverView: View {
                     Text("Play Again")
                         .font(.headline)
                         .foregroundColor(.white)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .frame(width: 200, height: 56)
                         .background(AppTheme.accent)
                         .cornerRadius(16)
@@ -316,6 +343,9 @@ struct MemoryGameOverView: View {
                     Text("Exit")
                         .font(.headline)
                         .foregroundColor(AppTheme.textPrimary)
+                        .fixedSize(horizontal: false, vertical: true)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.8)
                         .frame(width: 200, height: 56)
                         .background(AppTheme.buttonPrimary)
                         .cornerRadius(16)
